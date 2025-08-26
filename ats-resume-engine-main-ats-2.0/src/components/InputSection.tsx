@@ -49,6 +49,7 @@ const InputSection: React.FC<InputSectionProps> = ({ onAnalyze, isLoading }) => 
   }
 
   const isReadyToAnalyze = resumeText.trim() && jobDescText.trim();
+  const isDocx = fileName && fileName.toLowerCase().endsWith('.docx');
 
   return (
     <div className="w-full max-w-5xl mx-auto animate-fade-in space-y-8">
@@ -66,7 +67,14 @@ const InputSection: React.FC<InputSectionProps> = ({ onAnalyze, isLoading }) => 
       </div>
 
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <ModernCard variant="floating" className="p-6 hover:shadow-xl transition-all duration-300">
+        <ModernCard 
+          variant="floating" 
+          className={`p-6 hover:shadow-xl transition-all duration-300 ${
+            isDocx 
+              ? 'sm:w-full sm:max-w-md w-[342px] h-[342px] mx-auto overflow-hidden' 
+              : 'w-full max-w-md mx-auto'
+          }`}
+        >
           <div className="flex items-center gap-3 mb-5">
             <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
               <FileText className="h-5 w-5 text-blue-600" />
@@ -107,7 +115,7 @@ const InputSection: React.FC<InputSectionProps> = ({ onAnalyze, isLoading }) => 
           {parseError && <p className="text-sm text-red-600 mt-2">{parseError}</p>}
         </ModernCard>
 
-        <ModernCard variant="floating" className="p-6 hover:shadow-xl transition-all duration-300">
+        <ModernCard variant="floating" className="p-6 hover:shadow-xl transition-all duration-300 w-full max-w-md mx-auto">
           <div className="flex items-center gap-3 mb-5">
             <div className="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center">
               <Briefcase className="h-5 w-5 text-indigo-600" />

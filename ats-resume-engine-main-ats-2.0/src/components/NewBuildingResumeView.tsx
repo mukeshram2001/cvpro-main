@@ -62,7 +62,7 @@ const ModernResumeBuilder: React.FC<BuildingResumeViewProps> = ({ onBack }) => {
   const currentStepData = BUILD_STEPS[currentStep];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen flex items-center justify-center p-4">
       <div className="relative w-full max-w-md">
         {/* Floating particles */}
         {[...Array(15)].map((_, i) => (
@@ -92,7 +92,7 @@ const ModernResumeBuilder: React.FC<BuildingResumeViewProps> = ({ onBack }) => {
 
         {/* Main card */}
         <motion.div 
-          className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl border border-white overflow-hidden"
+          className="bg-white/50 rounded-3xl shadow-xl border border-white overflow-hidden"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
